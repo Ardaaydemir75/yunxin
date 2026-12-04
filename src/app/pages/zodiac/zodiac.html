@@ -1,0 +1,40 @@
+<header class="topbar">
+  <h1>生肖 <small>Zodiac</small></h1>
+</header>
+
+<div class="scroll">
+  <input
+    class="search"
+    type="search"
+    placeholder="搜索 Search: dragon, 龙, brave…"
+    [value]="search()"
+    (input)="search.set($any($event.target).value)"
+  />
+
+  <div class="elements">
+    @for (el of elements; track el.id) {
+      <div class="el">
+        <img [src]="'elements/' + el.id + '.png'" [alt]="el.char" />
+        <span [style.color]="el.color">{{ el.char }} {{ el.name }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="yinyang">
+    <img class="taiji" src="forces/taiji.png" alt="太极" />
+    <div class="yy-text">
+      <strong>阴阳 Yin &amp; Yang</strong>
+      <span>Even years are 阳 Yang, odd years are 阴 Yin.</span>
+    </div>
+    <img src="forces/yang.png" alt="阳" />
+    <img src="forces/yin.png" alt="阴" />
+  </div>
+
+  <div class="grid">
+    @for (animal of animals(); track animal.id) {
+      <app-zodiac-card [animal]="animal" [mine]="animal.id === myAnimal()" />
+    } @empty {
+      <p class="none">没有结果 · No results</p>
+    }
+  </div>
+</div>

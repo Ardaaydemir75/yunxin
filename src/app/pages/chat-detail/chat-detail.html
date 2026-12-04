@@ -1,0 +1,39 @@
+<header class="topbar">
+  <a class="back" routerLink="/chats" aria-label="Back">‹</a>
+  <h1>{{ title() }}</h1>
+</header>
+
+<div class="messages" #messagesBox>
+  <div class="stamp">{{ clock.time() }}</div>
+  @for (msg of allMessages(); track $index) {
+    <div class="msg" [class.me]="msg.from === 'me'">
+      @if (msg.from === 'bot') {
+        <app-avatar [animal]="botAnimal()" [src]="botImage()" [bg]="id() === 'weather' ? '#dff1ff' : '#fff'" [fallback]="botFallback()" size="40" />
+      } @else {
+        <app-avatar [animal]="zodiac()?.animal" fallback="我" size="40" color="#576b95" />
+      }
+      <div class="bubble">
+        @for (line of msg.lines; track $index) {
+          <p [class.en]="$index > 0">{{ line }}</p>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<footer class="composer">
+  @if (id() === 'zodiac' && !zodiac()) {
+    <a class="btn primary" routerLink="/me">设置生日 Set birthday</a>
+  } @else {
+    <button class="btn" (click)="askAgain()">
+      @switch (id()) {
+        @case ('zodiac') { 再来一句 · Another quote }
+        @case ('weather') { 刷新 · Ask again }
+        @default { 几点了？· What time is it? }
+      }
+    </button>
+    @if (id() === 'zodiac') {
+      <button class="btn" (click)="askElement()">五行 · My element</button>
+    }
+  }
+</footer>

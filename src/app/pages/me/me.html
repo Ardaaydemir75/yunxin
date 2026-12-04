@@ -1,0 +1,106 @@
+<header class="topbar">
+  <h1>我 <small>Me</small></h1>
+</header>
+
+<div class="scroll">
+  <section class="profile-head">
+    <app-avatar [animal]="zodiac()?.animal" fallback="我" size="64" color="#576b95" />
+    <div>
+      <div class="name">{{ profile.name() || '你的名字 Your name' }}</div>
+      <div class="id">
+        生肖号:
+        @if (zodiac(); as z) {
+          {{ z.element.id }}-{{ z.animal.id }}-{{ z.lunarYear }}
+        } @else {
+          —
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="form">
+    <label>
+      <span>名字 Name</span>
+      <input
+        type="text"
+        maxlength="30"
+        placeholder="Optional"
+        [value]="profile.name()"
+        (input)="profile.name.set($any($event.target).value)"
+      />
+    </label>
+    <label>
+      <span>生日 Birthday</span>
+      <input
+        type="date"
+        min="1900-01-01"
+        [max]="today"
+        [value]="profile.birthday()"
+        (input)="profile.birthday.set($any($event.target).value)"
+      />
+    </label>
+  </section>
+
+  @if (zodiac(); as z) {
+    <section class="result">
+      <div class="big-chars">
+        <span [style.color]="z.element.color">{{ z.element.char }}</span>{{ z.animal.char }}
+      </div>
+      <p class="title">{{ z.element.name }} {{ z.animal.name }} · {{ z.lunarYear }}</p>
+
+      <div class="facts">
+        <div class="fact">
+          <img class="fact-badge" [src]="'mascots/' + z.animal.id + '.png'" [alt]="z.animal.char" />
+          <span class="fact-label">生肖 Animal</span>
+          <strong>{{ z.animal.name }}</strong>
+          <small>{{ z.animal.traits.join(', ') }}</small>
+        </div>
+        <div class="fact">
+          <img class="fact-badge" [src]="'elements/' + z.element.id + '.png'" [alt]="z.element.char" />
+          <span class="fact-label">五行 Element</span>
+          <strong>{{ z.element.name }}</strong>
+          <small>{{ z.element.meaning }}</small>
+        </div>
+        <div class="fact">
+          @if (!forceImgMissing()) {
+            <img
+              class="fact-badge"
+              [src]="'forces/' + (z.force.name === 'Yang' ? 'yang' : 'yin') + '.png'"
+              [alt]="z.force.char"
+              (error)="forceImgMissing.set(true)"
+            />
+          } @else {
+            <span class="fact-char">{{ z.force.char }}</span>
+          }
+          <span class="fact-label">阴阳 Force</span>
+          <strong>{{ z.force.name }}</strong>
+          <small>{{ z.force.meaning }}</small>
+        </div>
+      </div>
+
+      @if (elementFeature(); as f) {
+        <p class="feature">{{ f.cn }}<br /><small>{{ f.en }}</small></p>
+      }
+    </section>
+
+    <section class="share">
+      <h2>分享 Share</h2>
+      <div class="link-row">
+        <input readonly [value]="shareUrl()" (focus)="$any($event.target).select()" />
+        <button class="btn primary" (click)="share.copy(shareUrl())">
+          {{ share.copied() ? '已复制 Copied!' : '复制 Copy' }}
+        </button>
+      </div>
+      <div class="social">
+        @if (share.canNativeShare()) {
+          <button class="btn" (click)="share.nativeShare(shareText(), shareUrl())">分享… Share</button>
+        }
+        @for (s of socials(); track s.name) {
+          <a class="btn" [href]="s.href" target="_blank" rel="noopener">{{ s.name }}</a>
+        }
+      </div>
+    </section>
+  } @else {
+    <p class="hint">输入你的生日，看看你的生肖 · Enter your birthday to see your zodiac</p>
+  }
+</div>

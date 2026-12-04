@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The site lives at https://<user>.github.io/<repo>/, so the base href is the repo name
+      - run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+      # Social sites need the full URL of the preview image
+      - name: Make og:image an absolute URL
+        run: |
+          SITE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          sed -i "s#content=\"og-image.jpg\"#content=\"${SITE}og-image.jpg\"#g" dist/yunxin/browser/index.html
+      # GitHub Pages has no SPA support: serve index.html for unknown paths like /share
+      - run: cp dist/yunxin/browser/index.html dist/yunxin/browser/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/yunxin/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

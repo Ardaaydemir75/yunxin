@@ -1,0 +1,24 @@
+<div class="head">
+  <app-avatar [animal]="animal()" size="56" color="var(--red)" />
+  <div>
+    <div class="char">{{ animal().char }} <span class="pinyin">{{ animal().pinyin }}</span></div>
+    <div class="name">{{ animal().name }}</div>
+  </div>
+  @if (mine()) {
+    <span class="tag">我 Me</span>
+  }
+</div>
+
+<div class="element" [style.color]="element().color">
+  <img [src]="'elements/' + element().id + '.png'" alt="" width="24" height="24" />
+  {{ element().char }} {{ element().name }}
+  <small class="fixed" title="Every animal has its own fixed element. Your birth year adds a second one.">固定 fixed</small>
+</div>
+
+<ul class="traits">
+  @for (t of animal().traits; track t) {
+    <li>{{ t }}</li>
+  }
+</ul>
+
+<div class="years">{{ years().join(' · ') }}</div>

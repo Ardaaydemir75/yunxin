@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 2px solid transparent;
+}
+
+:host(.mine) {
+  border-color: var(--red);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.char {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pinyin {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.name {
+  font-size: 14px;
+}
+
+.tag {
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+}
+
+.element {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traits li {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 12px;
+}
+
+.years {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fixed {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}

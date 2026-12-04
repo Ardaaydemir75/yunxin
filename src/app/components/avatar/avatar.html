@@ -1,0 +1,5 @@
+@if (!broken()) {
+  <img [style.background]="bg()" [src]="imageUrl()" [alt]="char()" (error)="broken.set(true)" />
+} @else {
+  <span class="char" [style.background]="color()">{{ char() }}</span>
+}

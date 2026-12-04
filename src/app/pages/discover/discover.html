@@ -1,0 +1,59 @@
+<header class="topbar">
+  <h1>发现 <small>Discover</small></h1>
+</header>
+
+<div class="scroll">
+  <section class="shake-card">
+    <label class="picker">
+      生肖
+      <select [value]="selectedId()" (change)="selectedId.set($any($event.target).value)">
+        @for (a of zodiac.animals; track a.id) {
+          <option [value]="a.id" [selected]="a.id === selectedId()">{{ a.char }} {{ a.name }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="mascot" [class.shaking]="shaking()">
+      <app-avatar [animal]="animal()" size="120" color="var(--red)" />
+    </div>
+
+    <blockquote>
+      <p class="cn">“{{ quote().cn }}”</p>
+      <p class="en">{{ quote().en }}</p>
+    </blockquote>
+
+    <button class="btn primary big" (click)="shake()" [disabled]="shaking()">
+      摇一摇 · Shake
+    </button>
+  </section>
+
+  <div class="cells">
+    <div class="cell">
+      <img class="cell-badge" src="icons/lucky-number.png" alt="数" />
+      <span>幸运数字 Lucky number</span>
+      <strong>{{ luckyNumber() }}</strong>
+    </div>
+    <div class="cell">
+      <img class="cell-badge" src="icons/lucky-colour.png" alt="色" />
+      <span>幸运颜色 Lucky colour</span>
+      <strong class="swatch-row"><span class="swatch" [style.background]="luckyColor().hex"></span>{{ luckyColor().cn }} {{ luckyColor().en }}</strong>
+    </div>
+    <div class="cell">
+      <img class="cell-badge" [src]="'elements/' + animal().fixedElement + '.png'" alt="" />
+      <span class="grow">{{ feature().cn }}<br /><small>{{ feature().en }}</small></span>
+    </div>
+  </div>
+
+  <div class="cells">
+    <button class="cell" (click)="pickRandomAnimal()">
+      <img class="cell-badge" src="icons/random.png" alt="随" />
+      <span>随机生肖 Random animal</span>
+      <span class="chev">›</span>
+    </button>
+    <a class="cell" routerLink="/me">
+      <img class="cell-badge" src="icons/my-zodiac.png" alt="我" />
+      <span>我的生肖 My zodiac</span>
+      <span class="chev">›</span>
+    </a>
+  </div>
+</div>

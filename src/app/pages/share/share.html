@@ -1,0 +1,22 @@
+<div class="page">
+  @if (result(); as z) {
+    <article class="card">
+      <div class="seal">运信</div>
+      <app-avatar [animal]="z.animal" size="110" color="var(--red)" />
+      <p class="who">{{ who() }} 是</p>
+      <div class="big"><span [style.color]="z.element.color">{{ z.element.char }}</span>{{ z.animal.char }}</div>
+      <div class="badges">
+        <img [src]="'elements/' + z.element.id + '.png'" [alt]="z.element.char" width="56" height="56" />
+        <img [src]="'forces/' + (z.force.name === 'Yang' ? 'yang' : 'yin') + '.png'" [alt]="z.force.char" width="56" height="56" />
+      </div>
+      <p class="title">{{ z.force.char }} {{ z.force.name }} · {{ z.element.name }} {{ z.animal.name }}</p>
+      <p class="traits">{{ z.animal.traits.join(' · ') }}</p>
+      <a class="btn primary" routerLink="/me">看看你的生肖 · Find yours</a>
+    </article>
+  } @else {
+    <article class="card">
+      <p>这个链接不完整 · This link is broken</p>
+      <a class="btn primary" routerLink="/me">看看你的生肖 · Find yours</a>
+    </article>
+  }
+</div>

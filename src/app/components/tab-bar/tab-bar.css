@@ -1,0 +1,91 @@
+.tabbar {
+  display: flex;
+  justify-content: space-around;
+  background: var(--bar);
+  border-top: 1px solid var(--line);
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+}
+
+.me-avatar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.icon .dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* active tab: filled green icon, like WeChat */
+.tab.active {
+  color: var(--green);
+}
+
+.tab.active .icon {
+  fill: var(--green);
+  stroke: var(--green);
+}
+
+.tab.active .icon .dot {
+  fill: #fff;
+}
+
+.label-en {
+  display: none;
+}
+
+/* desktop: dark vertical sidebar */
+@media (min-width: 900px) {
+  .tabbar {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 72px;
+    padding: 24px 0;
+    background: var(--sidebar);
+    border: none;
+  }
+
+  .me-avatar {
+    display: block;
+    margin: 0 auto 16px;
+  }
+
+  .tab {
+    flex: 0;
+    padding: 10px 0;
+    color: #9a9a9a;
+  }
+
+  .tab:hover {
+    color: #fff;
+  }
+
+  .tab.active {
+    color: var(--green);
+  }
+
+  .label {
+    font-size: 11px;
+  }
+}

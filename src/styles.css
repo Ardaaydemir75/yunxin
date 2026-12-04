@@ -1,1 +1,96 @@
-/* You can add global styles to this file, and also import other style files */
+/* 运信 global styles: WeChat-inspired */
+:root {
+  --green: #07c160;
+  --red: #c8102e;
+  --gold: #d4a017;
+  --bg: #ededed;
+  --bar: #f7f7f7;
+  --card: #ffffff;
+  --bubble: #95ec69;
+  --sidebar: #2e2e2e;
+  --line: #e5e5e5;
+  --text: #191919;
+  --muted: #888;
+  --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --serif: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background: #d9d9d9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* WeChat-style title bar, shared by every page */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  flex-shrink: 0;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.topbar small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn:hover {
+  background: #f2f2f2;
+}
+
+.btn.primary {
+  background: var(--green);
+  color: #fff;
+  box-shadow: none;
+}
+
+.btn.primary:hover {
+  background: #06ad56;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    justify-content: flex-start;
+    padding: 0 20px;
+  }
+}

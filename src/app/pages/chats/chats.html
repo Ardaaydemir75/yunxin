@@ -1,0 +1,71 @@
+<section class="list" [class.hidden-mobile]="chatOpen()">
+  <header class="topbar">
+    <h1 class="brand"><img src="logo.png" alt="" width="28" height="28" />运信 <small>YùnXìn</small></h1>
+  </header>
+
+  <div class="today">
+    <div class="today-time">{{ clock.time() }}</div>
+    <div>
+      <div class="today-cn">{{ clock.dateCn() }} {{ clock.weekdayCn() }}</div>
+      <div class="today-en">{{ clock.dateEn() }}</div>
+    </div>
+  </div>
+
+  <nav class="chats">
+    <a class="chat" routerLink="zodiac" routerLinkActive="active">
+      <app-avatar [animal]="zodiac()?.animal" fallback="?" color="var(--red)" />
+      <div class="chat-body">
+        <div class="chat-top">
+          @if (zodiac(); as z) {
+            <span class="chat-name">{{ z.element.char }}{{ z.animal.char }} {{ z.element.name }} {{ z.animal.name }}</span>
+          } @else {
+            <span class="chat-name">你的生肖 Your zodiac</span>
+          }
+          <span class="chat-time">{{ clock.time() }}</span>
+        </div>
+        <p class="chat-preview">
+          @if (dailyQuote(); as q) {
+            {{ q.cn }} {{ q.en }}
+          } @else {
+            设置你的生日 · Set your birthday to meet your animal
+          }
+        </p>
+      </div>
+      @if (zodiac()) {
+        <span class="badge">1</span>
+      }
+    </a>
+
+    <a class="chat" routerLink="weather" routerLinkActive="active">
+      <app-avatar src="bot-weather.png" bg="#dff1ff" [fallback]="weather.condition()?.char ?? '天'" color="#2F9BE0" />
+      <div class="chat-body">
+        <div class="chat-top">
+          <span class="chat-name">天气 Weather</span>
+          <span class="chat-time">{{ clock.time() }}</span>
+        </div>
+        <p class="chat-preview">{{ weatherPreview() }}</p>
+      </div>
+    </a>
+
+    <a class="chat" routerLink="clock" routerLinkActive="active">
+      <app-avatar src="logo.png" fallback="时" color="var(--gold)" />
+      <div class="chat-body">
+        <div class="chat-top">
+          <span class="chat-name">时间 Time</span>
+          <span class="chat-time">{{ clock.time() }}</span>
+        </div>
+        <p class="chat-preview">现在是 {{ clock.timeWithSeconds() }} · {{ clock.weekdayCn() }}</p>
+      </div>
+    </a>
+  </nav>
+</section>
+
+<section class="detail" [class.hidden-mobile]="!chatOpen()">
+  <router-outlet (activate)="chatOpen.set(true)" (deactivate)="chatOpen.set(false)" />
+  @if (!chatOpen()) {
+    <div class="empty">
+      <span class="empty-char">运</span>
+      <p>选择一个聊天 · Pick a chat</p>
+    </div>
+  }
+</section>

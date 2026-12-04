@@ -1,0 +1,97 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.back {
+  position: absolute;
+  left: 12px;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 24px;
+}
+
+.stamp {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 14px;
+}
+
+.msg {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.msg.me {
+  flex-direction: row-reverse;
+}
+
+.bubble {
+  position: relative;
+  max-width: min(70%, 420px);
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* the little triangle pointing to the avatar */
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: -5px;
+  border: 6px solid transparent;
+  border-left: 0;
+  border-right-color: var(--card);
+}
+
+.me .bubble {
+  background: var(--bubble);
+}
+
+.me .bubble::before {
+  left: auto;
+  right: -5px;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left-color: var(--bubble);
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.bubble p.en {
+  font-size: 13px;
+  color: #555;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: var(--bar);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .back {
+    display: none;
+  }
+}

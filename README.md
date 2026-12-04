@@ -1,59 +1,36 @@
-# Yunxin
+# 运信 YùnXìn
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A Chinese zodiac app in the style of WeChat, built with Angular 22 (signals + services).
 
-## Development server
+## Features
+- **消息 Chats**: live date/time, weather bot (Open-Meteo), and your zodiac animal sending the quote of the day
+- **生肖 Zodiac**: the 12 animals with element, traits and years (searchable)
+- **发现 Discover**: "摇一摇" shake for a random horoscope quote, lucky number and colour
+- **我 Me**: birthday → animal, element (五行) and yin/yang force, plus a shareable link
+- **/share?b=yyyy-mm-dd&n=Name**: public share card for socials
+- Responsive: bottom tab bar on mobile, WeChat desktop sidebar layout on large screens
 
-To start a local development server, run:
+## Structure (service → component → view)
+| Service | Signals it exposes |
+|---|---|
+| `Clock` | `now`, `time`, `dateCn`, `weekdayCn` (ticks every second) |
+| `Weather` | `condition`, `temperature`, `wind`, `loading`, `error` |
+| `Zodiac` | calculations: lunar year, animal, element, yin/yang |
+| `Horoscope` | quotes per animal, daily quote, lucky number/colour |
+| `Profile` | `name`, `birthday` (saved in localStorage), `zodiacProfile` (computed) |
+| `Share` | share link, social links, `copied` |
 
+## Run
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Deploy
+Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
+(Settings → Pages → Source: **GitHub Actions**).
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Images
+Put your own images in `public/`: `logo.png`, `bot-weather.png`, `og-image.jpg`,
+`mascots/<animal>.png` (rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, pig).
+Without them the app shows the Chinese characters instead.
