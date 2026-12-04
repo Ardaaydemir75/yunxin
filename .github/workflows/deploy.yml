@@ -31,8 +31,13 @@ jobs:
         run: |
           SITE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           sed -i "s#content=\"og-image.jpg\"#content=\"${SITE}og-image.jpg\"#g" dist/yunxin/browser/index.html
-      # GitHub Pages has no SPA support: serve index.html for unknown paths like /share
-      - run: cp dist/yunxin/browser/index.html dist/yunxin/browser/404.html
+      # GitHub Pages has no SPA support. /share is served from share.html (status 200,
+      # so WhatsApp/Facebook show the preview); deeper paths fall back to 404.html.
+      - name: Add a page file per route
+        run: |
+          cd dist/yunxin/browser
+          for page in chats zodiac discover me share; do cp index.html "$page.html"; done
+          cp index.html 404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/yunxin/browser
